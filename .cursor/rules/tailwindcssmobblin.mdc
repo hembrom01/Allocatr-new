@@ -1,0 +1,81 @@
+---
+description: UI/UX styling rules and best practices using Tailwind CSS, shadcn/ui, Framer Motion, and Mobbin inspiration for modern app development
+globs: 
+alwaysApply: false
+---
+description: UI/UX styling rules and best practices using Tailwind CSS, shadcn/ui, Framer Motion, and Mobbin inspiration for modern app development
+globs: ["src/*/.tsx", "src/*/.ts"]
+alwaysApply: false
+
+
+## 🎨 Tailwind CSS Best Practices
+
+- Use utility-first classes for rapid UI development and clarity
+- Apply layout utilities: flex, grid, gap-*, space-*, justify-*, items-*
+- Use Tailwind's responsive variants (sm:, md:, lg:, xl:) for mobile-first design
+- Utilize theme scales consistently: spacing (p-4, mt-2), typography (text-lg, font-semibold), and colors (bg-primary, text-muted)
+- Customize tailwind.config.ts for:
+  - Branding (custom colors, font families)
+  - Component sizing and spacing
+  - Breakpoints and responsive behavior
+- Structure class names logically (group by purpose: layout, spacing, color)
+- Apply hover:, focus:, dark: utilities for accessibility and theming
+- Use plugins like @tailwindcss/typography, @tailwindcss/forms when needed
+
+## 🧩 shadcn/ui Design Guidelines
+
+- Base UI on atomic, accessible components (Button, Input, Card, etc.) from [shadcn/ui](https://ui.shadcn.com/docs/components)
+- Follow the shadcn system:
+  - Consistent rounded-md, border, shadow-sm
+  - Component variants via cn() and class-variance-authority
+  - Compose layouts with Cards, Sheets, Drawers, Modals
+- Theme customization using Tailwind + shadcn tokens
+- Prefer server-safe and accessible components (Label, Switch, Dialog, etc.)
+- Combine with Zustand or context for prop/state management
+- Use <Skeleton />, <Toast />, <Tooltip />, <Command /> for polished micro-interactions
+
+## 🧠 Mobbin-Inspired UI Patterns
+
+- Use [Mobbin](https://mobbin.com/discover/apps/ios/latest) to extract real-world design heuristics
+- Follow trends in minimalist, mobile-friendly UI:
+  - Bottom tab navigation
+  - Floating action buttons
+  - Card-based list displays with shadows
+  - Smart empty states, onboarding screens
+- Mimic best-in-class apps (Notion, Linear, Arc) for inspiration on typography, layout rhythm, spacing hierarchy
+- Maintain visual consistency in icons, text sizes, and spacing (e.g., consistent py-2 px-4 across buttons)
+
+## 🎞️ Framer Motion Best Practices
+
+- Use [Framer Motion](https://motion.dev/docs/react-quick-start) for smooth, performant animations:
+  tsx
+  import { motion } from "framer-motion";
+  
+  <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} />
+  
+- Use animation presets for fade, slide, scale, stagger, layout
+- Wrap routes/screens in <AnimatePresence> for page transitions
+- Combine Framer Motion with UI elements from shadcn (e.g., animated drawers, modals)
+- Use layout prop for fluid auto-layout animations
+- Avoid animation jank: use spring/duration tuning for natural flow
+
+## 🧱 Recommended Folder Structure
+
+
+src/
+  components/ui/         // Reusable UI (Button, Card, etc. from shadcn)
+  components/layout/     // Layout-level components (Header, Sidebar, etc.)
+  animations/            // Framer motion configs & variants
+  styles/                // Tailwind config, theme overrides
+  screens/               // App pages
+  hooks/                 // Custom interaction logic
+  utils/                 // Class composition, helpers
+
+
+## ✅ Additional Notes
+
+- Maintain a unified visual language across all components (padding, radius, shadow)
+- Prioritize accessibility: keyboard focus, ARIA attributes, screen-reader support
+- Reuse animation and styling tokens across the app
+- Make sure loading/skeleton states feel seamless with motion and polish
+- Embrace iterative design: combine code-first approach (shadcn + Tailwind) with inspiration-first (Mobbin) to ship fast with taste
